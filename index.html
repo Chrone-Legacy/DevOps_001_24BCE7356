@@ -3,30 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christy Joby — Data Science & ML Portfolio</title>
+  <title>Christy Joby — Data Science &amp; ML Portfolio</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --surface: #121826;
-      --surface-hover: #182032;
-      --border: #232d42;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --emerald: #34d399;
-      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-hover: #f3f1ec;
+      --border: #e5e0d8;
+      --text-primary: #1c1917;
+      --text-secondary: #57534e;
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-soft: rgba(194, 65, 12, 0.08);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.09);
+      --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.04);
+      --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
@@ -39,19 +35,15 @@
     a {
       color: var(--accent);
       text-decoration: none;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
+    a:hover { color: var(--accent-hover); }
 
-    a:hover {
-      color: #7dd3fc;
-    }
-
-    /* Navigation */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 15, 25, 0.85);
+      background: rgba(250, 249, 246, 0.88);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -67,95 +59,33 @@
       gap: 1rem;
     }
 
-    .brand {
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
-      color: var(--text-primary);
-    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.04em; color: var(--text-primary); }
+    .brand span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    nav a { color: var(--text-secondary); font-size: 0.92rem; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
 
-    .brand span {
-      color: var(--accent);
-    }
+    main { max-width: 1020px; margin: 0 auto; padding: 0 1.5rem 4rem; }
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-
-    nav a:hover {
-      color: var(--text-primary);
-    }
-
-    /* Main Container */
-    main {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 0 1.5rem 4rem;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 4.5rem 0 3.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .hero { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid var(--border); }
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       background: var(--emerald-soft);
       color: var(--emerald);
-      border: 1px solid rgba(52, 211, 153, 0.25);
+      border: 1px solid rgba(4, 120, 87, 0.22);
       padding: 0.35rem 0.85rem;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
       margin-bottom: 1.25rem;
     }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--emerald);
-      border-radius: 50%;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 0.75rem;
-    }
-
-    .hero .subtitle {
-      font-size: 1.15rem;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero p {
-      max-width: 720px;
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
-    }
-
-    .contact-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
+    .status-dot { width: 8px; height: 8px; background: var(--emerald); border-radius: 50%; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 0.75rem; color: var(--text-primary); }
+    .hero .subtitle { font-size: 1.15rem; color: var(--accent); font-weight: 600; margin-bottom: 1.25rem; }
+    .hero p { max-width: 720px; color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 2rem; }
+    .contact-bar { display: flex; flex-wrap: wrap; gap: 0.85rem; }
 
     .btn {
       display: inline-flex;
@@ -168,152 +98,34 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
       transition: all 0.2s ease;
     }
+    .btn:hover { background: var(--surface-hover); border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
 
-    .btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      color: var(--text-primary);
-      transform: translateY(-1px);
-    }
+    section { padding: 3.25rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    .section-title { font-size: 1.45rem; font-weight: 700; margin-bottom: 1.75rem; display: flex; align-items: center; gap: 0.65rem; }
+    .section-title::before { content: ""; display: inline-block; width: 4px; height: 1.35rem; background: var(--accent); border-radius: 2px; }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #0b0f19;
-      border-color: var(--accent);
-    }
+    .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem 1.75rem; box-shadow: var(--shadow-sm); }
+    .edu-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.65rem; }
+    .edu-header h3 { font-size: 1.15rem; font-weight: 700; }
+    .edu-meta { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+    .badge { background: var(--accent-soft); color: var(--accent); padding: 0.25rem 0.7rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600; }
+    .edu-degree { color: var(--text-primary); font-weight: 500; margin-bottom: 0.75rem; }
+    .edu-coursework { color: var(--text-secondary); font-size: 0.94rem; }
+    .edu-coursework strong { color: var(--text-primary); }
 
-    .btn-primary:hover {
-      background: #7dd3fc;
-      border-color: #7dd3fc;
-      color: #0b0f19;
-    }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+    .skill-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.35rem; box-shadow: var(--shadow-sm); }
+    .skill-box h3 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 0.95rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag { background: var(--bg); border: 1px solid var(--border); color: var(--text-primary); padding: 0.3rem 0.65rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; }
 
-    /* Sections */
-    section {
-      padding: 3.25rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    .section-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin-bottom: 1.75rem;
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .section-title::before {
-      content: "";
-      display: inline-block;
-      width: 4px;
-      height: 1.35rem;
-      background: var(--accent);
-      border-radius: 2px;
-    }
-
-    /* Education Card */
-    .edu-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem 1.75rem;
-    }
-
-    .edu-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .edu-header h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .edu-meta {
-      display: flex;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 0.25rem 0.7rem;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .edu-degree {
-      color: var(--text-primary);
-      font-weight: 500;
-      margin-bottom: 0.75rem;
-    }
-
-    .edu-coursework {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
-
-    .edu-coursework strong {
-      color: var(--text-primary);
-    }
-
-    /* Skills Grid */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .skill-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.35rem;
-    }
-
-    .skill-box h3 {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 0.95rem;
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .tag {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-    }
-
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
     .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -322,113 +134,34 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
+    .project-card:hover { border-color: rgba(194, 65, 12, 0.45); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .project-top h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.35; }
+    .repo-link { font-size: 0.82rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 6px; background: var(--accent-soft); white-space: nowrap; }
+    .repo-link:hover { background: rgba(194, 65, 12, 0.16); }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+    .tech-pill { font-size: 0.78rem; font-weight: 600; color: var(--emerald); background: var(--emerald-soft); padding: 0.2rem 0.55rem; border-radius: 5px; }
+    .project-points { padding-left: 1.15rem; color: var(--text-secondary); font-size: 0.93rem; }
+    .project-points li { margin-bottom: 0.6rem; }
+    .project-points li:last-child { margin-bottom: 0; }
+    .highlight-metric { color: var(--text-primary); font-weight: 600; }
 
-    .project-card:hover {
-      border-color: rgba(56, 189, 248, 0.5);
-      transform: translateY(-2px);
-    }
+    .coursework-card { margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.35rem 1.65rem; box-shadow: var(--shadow-sm); }
+    .coursework-card h3 { font-size: 1.02rem; margin-bottom: 0.4rem; color: var(--text-primary); }
+    .coursework-card p { color: var(--text-secondary); font-size: 0.94rem; }
 
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .project-top h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .repo-link {
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      white-space: nowrap;
-    }
-
-    .tech-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1rem;
-    }
-
-    .tech-pill {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--emerald);
-      background: var(--emerald-soft);
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
-    }
-
-    .project-points {
-      padding-left: 1.15rem;
-      color: var(--text-secondary);
-      font-size: 0.93rem;
-    }
-
-    .project-points li {
-      margin-bottom: 0.6rem;
-    }
-
-    .project-points li:last-child {
-      margin-bottom: 0;
-    }
-
-    .highlight-metric {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* Coursework Box */
-    .coursework-card {
-      margin-top: 1.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.35rem 1.65rem;
-    }
-
-    .coursework-card h3 {
-      font-size: 1.02rem;
-      margin-bottom: 0.4rem;
-      color: var(--text-primary);
-    }
-
-    .coursework-card p {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      border-top: 1px solid var(--border);
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-    }
+    footer { text-align: center; padding: 2rem 1.5rem; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.88rem; background: var(--surface); }
 
     @media (max-width: 600px) {
-      .hero {
-        padding: 3rem 0 2.5rem;
-      }
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
+      .hero { padding: 3rem 0 2.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
   <header>
     <div class="nav-container">
       <a href="#top" class="brand">CHRISTY <span>JOBY</span></a>
@@ -444,26 +177,24 @@
   </header>
 
   <main id="top">
-    <!-- Hero / Summary -->
     <section class="hero" id="about">
       <div class="status-pill">
-        <span class="status-dot"></span>
-        Seeking Data Science, ML &amp; Data Analyst Internships
+        <span class="status-dot"></span> Seeking Data Science, ML &amp; Data Analyst Internships
       </div>
-      <h1>Prathibha</h1>
+      <h1>Christy Joby</h1>
       <div class="subtitle">B.Tech Computer Science Student &bull; Python, Data Analytics &amp; Machine Learning</div>
       <p>
-        Second-year Computer Science student with an 8.8 CGPA focused on Python, data analytics, and machine learning. Experienced in data cleaning, exploratory analysis, anomaly detection, audio feature extraction, and model evaluation through hands-on projects.
+        Second-year Computer Science student with an 8.8 CGPA focused on Python, data analytics, and machine learning.
+        Experienced in data cleaning, exploratory analysis, anomaly detection, audio feature extraction, and model evaluation through hands-on projects.
       </p>
       <div class="contact-bar">
         <a href="mailto:christyjobycj@gmail.com" class="btn btn-primary">christyjobycj@gmail.com</a>
         <a href="tel:+917901500947" class="btn">+91-7901500947</a>
-        <a href="https://github.com/Chrone-Legacy" target="_blank" rel="noopener noreferrer" class="btn">GitHub (Chrone-Legacy)</a>
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn">GitHub (Chrone-Legacy)</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
       </div>
     </section>
 
-    <!-- Education -->
     <section id="education">
       <h2 class="section-title">Education</h2>
       <div class="edu-card">
@@ -481,7 +212,6 @@
       </div>
     </section>
 
-    <!-- Technical Skills -->
     <section id="skills">
       <h2 class="section-title">Technical Skills</h2>
       <div class="skills-grid">
@@ -529,17 +259,14 @@
       </div>
     </section>
 
-    <!-- Projects -->
     <section id="projects">
       <h2 class="section-title">Featured Projects</h2>
       <div class="projects-grid">
-
-        <!-- Project 1 -->
         <article class="project-card">
           <div>
             <div class="project-top">
               <h3>Alzheimer&rsquo;s Disease Detection</h3>
-              <a href="https://github.com/Chrone-Legacy" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub &rarr;</a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub &rarr;</a>
             </div>
             <div class="tech-stack">
               <span class="tech-pill">Python</span>
@@ -553,12 +280,11 @@
           </div>
         </article>
 
-        <!-- Project 2 -->
         <article class="project-card">
           <div>
             <div class="project-top">
               <h3>SpendDNA &ndash; UPI Transaction Analytics Engine</h3>
-              <a href="https://github.com/Chrone-Legacy" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub &rarr;</a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub &rarr;</a>
             </div>
             <div class="tech-stack">
               <span class="tech-pill">Python</span>
@@ -572,12 +298,11 @@
           </div>
         </article>
 
-        <!-- Project 3 -->
         <article class="project-card">
           <div>
             <div class="project-top">
               <h3>Bangalore Tech Salary Decoder</h3>
-              <a href="https://github.com/Chrone-Legacy" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub &rarr;</a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub &rarr;</a>
             </div>
             <div class="tech-stack">
               <span class="tech-pill">Python</span>
@@ -591,12 +316,11 @@
           </div>
         </article>
 
-        <!-- Project 4 -->
         <article class="project-card">
           <div>
             <div class="project-top">
               <h3>GroupDNA &ndash; WhatsApp Chat Analyzer</h3>
-              <a href="https://github.com/Chrone-Legacy" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub &rarr;</a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub &rarr;</a>
             </div>
             <div class="tech-stack">
               <span class="tech-pill">Python</span>
@@ -609,7 +333,6 @@
             </ul>
           </div>
         </article>
-
       </div>
 
       <div class="coursework-card">
@@ -622,6 +345,5 @@
   <footer>
     <p>&copy; 2026 Christy Joby &bull; Built for Data Science &amp; ML Portfolio</p>
   </footer>
-
 </body>
 </html>
